@@ -607,7 +607,7 @@ h1 em,h2 em,h3 em{font-style:normal}
       <button class="burger" type="button" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
-  <nav class="nav" id="nav" aria-label="Разделы сайта"><div class="wrap"><a href="#about">О докторе</a><a href="#docs">Дипломы</a><a href="#relief">С чем приходят</a><a href="#visit">Как проходит приём</a><a href="#reviews">Отзывы</a><a href="#booking">Контакты</a><a href="#articles" class="nav-soon">Статьи</a></div></nav>
+  <nav class="nav" id="nav" aria-label="Разделы сайта"><div class="wrap"><a href="#about">О докторе</a><a href="#docs">Дипломы</a><a href="#relief">С чем приходят</a><a href="#visit">Как проходит приём</a><a href="#reviews">Отзывы</a><a href="#booking">Контакты</a><a href="stati/index.html" class="nav-soon">Статьи</a></div></nav>
 </header>
 <main>
   <section class="wrap" id="top"><span class="fbee" style="left:47%;top:4%;--s:1.1;--d:16s;--dl:-2s" aria-hidden="true"><svg viewBox="0 0 44 36"><use href="#fbee"/></svg></span><span class="fbee fbee--flip" style="right:.5%;top:70%;--s:0.9;--d:13s;--dl:-5s" aria-hidden="true"><svg viewBox="0 0 44 36"><use href="#fbee"/></svg></span>
@@ -884,9 +884,9 @@ h1 em,h2 em,h3 em{font-style:normal}
   /* ---- Меню в шапке на телефоне ---- */
   const tb = document.getElementById("topbar"), bg = tb.querySelector(".burger");
   bg.addEventListener("click", () => { const o = tb.classList.toggle("open"); bg.setAttribute("aria-expanded", o); });
-  tb.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", e => { if (a.classList.contains("nav-soon")) e.preventDefault(); tb.classList.remove("open"); bg.setAttribute("aria-expanded", false); }));
+  tb.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", e => { tb.classList.remove("open"); bg.setAttribute("aria-expanded", false); }));
   /* ---- Подсветка пункта меню текущего раздела ---- */
-  const links = [...document.querySelectorAll(".nav a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const links = [...document.querySelectorAll(".nav a")], secs = links.map(a => { const h = a.getAttribute("href"); return h.startsWith("#") ? document.querySelector(h) : null; });
   function nav(){ let k = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .35) k = i; }); links.forEach((a, i) => a.classList.toggle("on", i === k)); }
 
   /* ---- 08 и 09: этапы зажигаются акцентным цветом по мере прокрутки ---- */
