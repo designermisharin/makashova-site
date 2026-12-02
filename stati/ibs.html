@@ -600,13 +600,18 @@ h1 .h1-a,h1 em{font-family:var(--f-display);font-weight:700;letter-spacing:.02em
 h1,h2{text-transform:uppercase;letter-spacing:.025em;line-height:1.14}
 h1{line-height:1.1}
 h2 em,h3 em{font-weight:700}
+
+/* v36: вариант 3 без капса */
+:root{--fs-h1:clamp(40px,4.6vw,72px);--fs-h2:clamp(30px,2.9vw,46px)}
+h1,h2{text-transform:none;letter-spacing:-.01em;line-height:1.08}
+h1 .h1-a,h1 em{letter-spacing:-.01em}
 </style>
 <style>
 /* Раздел «Статьи» */
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0;padding:0;list-style:none;font-size:16px;color:var(--muted)}
 .crumbs a{color:var(--herbal);text-decoration:none}.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
 .st-hero{padding:28px 0 clamp(28px,4vw,48px)}
-.st-hero h1{font-family:var(--f-display);font-weight:700;color:#6B4423;font-size:clamp(32px,1rem + 2.4vw,54px);line-height:1.1;margin:14px 0 14px}
+.st-hero h1{font-family:var(--f-display);font-weight:700;color:#6B4423;font-size:clamp(38px,1rem + 3vw,64px);line-height:1.06;margin:14px 0 14px}
 .st-hero .sub{margin:0}
 .st-hero .sub{font-family:var(--f-display);font-size:clamp(24px,1rem + 1vw,32px);line-height:1.25;color:var(--moss);max-width:820px}
 .st-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:26px;font-size:17px;color:var(--muted)}
@@ -615,7 +620,7 @@ h2 em,h3 em{font-weight:700}
 .st-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(32px,5vw,72px);align-items:start;padding-bottom:clamp(48px,6vw,88px)}
 .prose{max-width:760px;font-size:19px;line-height:1.7;color:var(--ink)}
 .prose>*+*{margin-top:18px}
-.prose h2{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,1rem + .7vw,28px);line-height:1.15;color:var(--moss);margin-top:52px;padding-top:28px;border-top:1px solid var(--line);scroll-margin-top:160px}
+.prose h2{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,1rem + 1vw,34px);line-height:1.15;color:var(--moss);margin-top:52px;padding-top:28px;border-top:1px solid var(--line);scroll-margin-top:160px}
 .prose h3,.prose h4,.prose h5{font-family:var(--f-sans);font-weight:700;font-size:21px;color:var(--moss);margin-top:32px}
 .prose strong{font-weight:700;color:var(--moss)}
 .prose a{color:var(--herbal);text-decoration-color:var(--honey);text-underline-offset:3px}
@@ -637,7 +642,7 @@ h2 em,h3 em{font-weight:700}
 .aside-cta .button span{white-space:nowrap}.aside-cta .button{padding-left:20px;padding-right:20px}
 .aside-cta p{font-size:17px;line-height:1.5;margin:0 0 16px}.aside-cta .button{width:100%;justify-content:space-between}
 .st-end{margin-top:56px;padding:clamp(26px,4vw,40px);border-radius:var(--r-lg,28px);background:var(--moss);color:var(--white)}
-.st-end h2{font-family:var(--f-display);font-size:clamp(22px,1rem + .8vw,30px);line-height:1.15;margin:0 0 12px;color:var(--white);border:0;padding:0}
+.st-end h2{font-family:var(--f-display);font-size:clamp(26px,1rem + 1.2vw,36px);line-height:1.15;margin:0 0 12px;color:var(--white);border:0;padding:0}
 .st-end p{font-size:18px;line-height:1.6;margin:0 0 22px;opacity:.9}
 .st-end .cta-btns{display:flex;flex-wrap:wrap;gap:12px}
 .st-warn{margin-top:28px;font-size:16px;line-height:1.55;color:var(--muted)}
@@ -646,7 +651,7 @@ h2 em,h3 em{font-weight:700}
 .chips a{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:16px;font-weight:600;color:var(--moss);text-decoration:none}
 .chips a:hover{border-color:var(--honey)}
 .topic{padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line);scroll-margin-top:150px}
-.topic h2{font-family:var(--f-display);font-size:clamp(22px,1rem + .8vw,30px);color:var(--moss);margin:0 0 22px}
+.topic h2{font-family:var(--f-display);font-size:clamp(28px,1rem + 1.2vw,38px);color:var(--moss);margin:0 0 22px}
 .acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .acard{display:flex;flex-direction:column;gap:12px;padding:26px;text-decoration:none;color:var(--ink)}
 .acard h3{font-family:var(--f-display);font-weight:700;font-size:23px;line-height:1.15;color:var(--moss);margin:0}

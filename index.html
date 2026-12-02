@@ -600,6 +600,11 @@ h1 .h1-a,h1 em{font-family:var(--f-display);font-weight:700;letter-spacing:.02em
 h1,h2{text-transform:uppercase;letter-spacing:.025em;line-height:1.14}
 h1{line-height:1.1}
 h2 em,h3 em{font-weight:700}
+
+/* v36: вариант 3 без капса */
+:root{--fs-h1:clamp(40px,4.6vw,72px);--fs-h2:clamp(30px,2.9vw,46px)}
+h1,h2{text-transform:none;letter-spacing:-.01em;line-height:1.08}
+h1 .h1-a,h1 em{letter-spacing:-.01em}
 </style>
 
 </head>
