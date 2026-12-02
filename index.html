@@ -564,6 +564,35 @@ h1 .h1-a{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:
 h1 em{font-family:'Lora',Georgia,serif;font-weight:600;color:#3D6E1C;letter-spacing:-.01em}
 h1{line-height:1.02}
 h1 em,h2 em,h3 em{font-style:normal}
+
+/* v32 header nav */
+.nav{display:block;margin:0;border-top:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;justify-content:space-between;min-height:0;padding-top:0;padding-bottom:0}
+.nav a{padding:12px 10px;font-size:17px}
+.nav a.nav-soon{color:var(--herbal)}
+.burger{display:none;width:52px;height:52px;border:1px solid var(--line);border-radius:50%;background:var(--paper);padding:0;place-content:center;gap:5px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--moss);transition:.2s}
+.topbar.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.topbar.open .burger span:nth-child(2){opacity:0}
+.topbar.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:1180px){
+  .nav{display:none}
+  .burger{display:grid}
+  .round{display:grid}
+  .top-call .button{display:none}
+  .topbar.open .nav{display:block;max-height:calc(100vh - 84px);overflow:auto}
+  .topbar.open .nav .wrap{flex-direction:column;gap:0;padding-top:8px;padding-bottom:16px}
+  .topbar.open .nav a{padding:14px 4px;font-size:19px;border-bottom:1px solid var(--line);border-radius:0}
+  .topbar.open .nav a.on{box-shadow:none}
+}
+@media (max-width:1500px) and (min-width:1181px){ .tel{display:none} .top-call .button{display:inline-flex} }
+@media (min-width:1181px){
+  html{scroll-padding-top:150px}
+  .about.is-pinned .about-sticky{top:137px;height:calc(100vh - 137px)}
+  .about:not(.is-pinned) .cards .card{top:calc(150px + var(--i) * 16px)}
+}
+@media (max-width:1180px){ .topbar.open .nav .wrap{align-items:stretch} .topbar.open .nav a{text-align:left} .top-call{gap:10px} }
+@media (max-width:480px){ .topbar .wrap{gap:12px} .brand{gap:10px} .brand strong{font-size:17px;white-space:normal;line-height:1.1} .round,.burger{width:46px;height:46px} }
 </style>
 
 </head>
@@ -571,15 +600,14 @@ h1 em,h2 em,h3 em{font-style:normal}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="fbee" viewBox="0 0 44 36"><g class="w"><path d="M20 14c-5-9-14-11-15-6-1 4 6 8 14 8" fill="rgba(255,253,248,.75)" stroke="#4D662A" stroke-width="1"/><path d="M23 13c1-9 9-13 12-9 2 4-4 8-11 10" fill="rgba(255,253,248,.6)" stroke="#4D662A" stroke-width="1"/></g><path d="M13 22c0-5 5-8 11-7 6 1 9 4 8 8-1 4-6 6-11 5-5-1-8-3-8-6Z" fill="#E2B94B" stroke="#3B3A22" stroke-width="1.1"/><path d="M19 15.6c-2 3-2 8 0 11.6M24.5 15.4c-2 3.6-2 8.6 .2 12.2M29.4 16.8c-1.6 3-1.6 6.6 .2 9.4" fill="none" stroke="#2F2B1C" stroke-width="2" stroke-linecap="round"/><circle cx="35.6" cy="19.4" r="3.7" fill="#2F2B1C"/><path d="M37 16c1.4-2.6 3.2-4 5-4.4M35.4 15.8c.4-2.8 1.6-4.8 3.2-6" fill="none" stroke="#2F2B1C" stroke-width=".9" stroke-linecap="round"/><path d="M13.2 22.4 9.4 23.4" stroke="#2F2B1C" stroke-width="1.2" stroke-linecap="round"/></symbol></defs></svg><header class="topbar" id="topbar">
   <div class="wrap">
     <a class="brand" href="#top"><img class="logo" src="img/logo.webp" width="237" height="240" alt=""><div><strong>Макашова Зоя Викторовна</strong><span>врач-невролог</span></div></a>
-    <nav class="nav" aria-label="Разделы сайта">
-      <a href="#about">О враче</a><a href="#how">Как это работает</a><a href="#areas">С чем я работаю</a><a href="#visit">Приём</a><a href="#booking">Как попасть</a><a href="#reviews">Отзывы</a>
-    </nav>
     <div class="top-call">
       <a class="tel" href="tel:+74951620569">8 495 162-05-69</a>
-      <a class="button" href="tel:+74951620569"><span>Позвонить</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+      <a class="button" href="tel:+74951620569"><span>Записаться на приём</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
       <a class="round" href="tel:+74951620569" aria-label="Записаться на приём"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+      <button class="burger" type="button" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="nav" id="nav" aria-label="Разделы сайта"><div class="wrap"><a href="#about">О докторе</a><a href="#docs">Дипломы</a><a href="#relief">С чем приходят</a><a href="#visit">Как проходит приём</a><a href="#reviews">Отзывы</a><a href="#booking">Контакты</a><a href="#articles" class="nav-soon">Статьи</a></div></nav>
 </header>
 <main>
   <section class="wrap" id="top"><span class="fbee" style="left:47%;top:4%;--s:1.1;--d:16s;--dl:-2s" aria-hidden="true"><svg viewBox="0 0 44 36"><use href="#fbee"/></svg></span><span class="fbee fbee--flip" style="right:.5%;top:70%;--s:0.9;--d:13s;--dl:-5s" aria-hidden="true"><svg viewBox="0 0 44 36"><use href="#fbee"/></svg></span>
@@ -852,6 +880,11 @@ h1 em,h2 em,h3 em{font-style:normal}
     lb.addEventListener("click", e => { if (e.target === lb || e.target.closest(".lb-close")) lb.close(); });
   }
 
+
+  /* ---- Меню в шапке на телефоне ---- */
+  const tb = document.getElementById("topbar"), bg = tb.querySelector(".burger");
+  bg.addEventListener("click", () => { const o = tb.classList.toggle("open"); bg.setAttribute("aria-expanded", o); });
+  tb.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", e => { if (a.classList.contains("nav-soon")) e.preventDefault(); tb.classList.remove("open"); bg.setAttribute("aria-expanded", false); }));
   /* ---- Подсветка пункта меню текущего раздела ---- */
   const links = [...document.querySelectorAll(".nav a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
   function nav(){ let k = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .35) k = i; }); links.forEach((a, i) => a.classList.toggle("on", i === k)); }
